@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Button</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(circle at center, #252525 0%, #111 45%, #080808 100%);
+
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .sound-button {
+            width: 260px;
+            height: 260px;
+
+            border: 0;
+            border-radius: 50%;
+
+            background: linear-gradient(145deg, #ff4444, #a90000);
+            color: white;
+
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 30px rgba(255, 40, 40, 0.35),
+                0 15px 40px rgba(0, 0, 0, 0.6),
+                inset 0 3px 8px rgba(255,255,255,0.25),
+                inset 0 -8px 15px rgba(0,0,0,0.25);
+
+            transition:
+                transform 0.12s ease,
+                box-shadow 0.12s ease;
+        }
+
+        .sound-button:hover {
+            transform: scale(1.05);
+
+            box-shadow:
+                0 0 55px rgba(255, 40, 40, 0.55),
+                0 20px 50px rgba(0, 0, 0, 0.7),
+                inset 0 3px 8px rgba(255,255,255,0.25),
+                inset 0 -8px 15px rgba(0,0,0,0.25);
+        }
+
+        .sound-button:active {
+            transform: scale(0.94);
+
+            box-shadow:
+                0 0 25px rgba(255, 40, 40, 0.3),
+                inset 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        .sound-button.playing {
+            animation: pulse 0.35s ease;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+                box-shadow:
+                    0 0 90px rgba(255, 30, 30, 0.8),
+                    0 0 150px rgba(255, 30, 30, 0.25);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 25px;
+            color: #666;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="sound-button" id="soundButton">
+        🔊 НАЖМИ
+    </button>
+
+    <audio id="sound" src="sound.mp3" preload="auto"></audio>
+
+    <script>
+        const button = document.getElementById("soundButton");
+        const sound = document.getElementById("sound");
+
+        button.addEventListener("click", () => {
+            sound.currentTime = 0;
+            sound.play();
+
+            button.classList.remove("playing");
+
+            // Перезапускаем анимацию
+            void button.offsetWidth;
+
+            button.classList.add("playing");
+        });
+    </script>
+
+</body>
+</html>
+```
